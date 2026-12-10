@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: shike-ai-kitchen
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "3000"
+      - key: AUTH_DEV_MODE
+        value: "true"
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://dashscope.aliyuncs.com/compatible-mode/v1
+      - key: VISION_MODEL
+        value: qwen3-vl-plus
+      - key: TEXT_MODEL
+        value: qwen-flash-2025-07-28

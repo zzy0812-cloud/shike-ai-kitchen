@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <title>历史记录 · 食刻</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="食刻首页">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#183328" />
+          <path d="M18 34c0-9 7-16 16-16s16 7 16 16H18Z" fill="#f7f3ea" />
+          <path d="M28 19c2-6 7-9 14-10-1 7-6 11-14 12" fill="#e7552f" />
+          <path d="M14 40h36" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <span>食刻</span>
+      </a>
+
+      <nav class="app-nav" aria-label="主要导航">
+        <a href="/">识别台</a>
+        <a class="active" href="/history.html">历史记录</a>
+      </nav>
+
+      <div class="account">
+        <span class="account-email" id="account-email" aria-label="当前账号"></span>
+        <button class="logout-button" id="logout-button" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M10 17l5-5-5-5" />
+            <path d="M15 12H3" />
+            <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" />
+          </svg>
+          退出
+        </button>
+      </div>
+    </header>
+
+    <main class="history-main">
+      <section id="history-view">
+        <div class="history-intro">
+          <div>
+            <h1>做过的每一餐</h1>
+            <p>这里保存你识别过的食材和最近生成的菜谱，随时回来接着做。</p>
+          </div>
+          <a class="new-meal-link" href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M12 5v14" />
+            </svg>
+            识别新食材
+          </a>
+        </div>
+
+        <div class="history-state" id="history-loading">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>正在整理历史记录</p>
+        </div>
+
+        <div class="history-state error-state hidden" id="history-error">
+          <h2>历史记录暂时打不开</h2>
+          <p id="history-error-message">请刷新页面重试。</p>
+          <button class="file-button" id="history-retry" type="button">重新加载</button>
+        </div>
+
+        <div class="history-empty hidden" id="history-empty">
+          <div class="empty-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h2>还没有做过菜谱</h2>
+          <p>先上传一张食材照片，第一份菜谱就会出现在这里。</p>
+          <a class="file-button" href="/">去识别食材</a>
+        </div>
+
+        <div class="history-list hidden" id="history-list"></div>
+      </section>
+
+      <section class="history-detail is-loading hidden" id="detail-view">
+        <div class="history-state detail-loading" id="detail-loading">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>正在打开这条记录</p>
+        </div>
+
+        <div class="detail-toolbar">
+          <a class="back-link" href="/history.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M19 12H5M11 18l-6-6 6-6" />
+            </svg>
+            返回历史
+          </a>
+          <button class="delete-record" id="delete-record" type="button">删除这条记录</button>
+        </div>
+
+        <div class="detail-heading">
+          <div>
+            <h1 id="detail-title">菜谱详情</h1>
+            <p id="detail-date"></p>
+          </div>
+          <span id="detail-count"></span>
+        </div>
+
+        <div class="detail-summary">
+          <figure class="detail-image-frame">
+            <img id="detail-image" alt="本次识别使用的食材照片" />
+          </figure>
+          <div class="detail-ingredients">
+            <h2>这次用到的食材</h2>
+            <ul id="detail-ingredient-list"></ul>
+            <p>食材名称和数量以你最后一次确认为准。</p>
+          </div>
+        </div>
+
+        <div class="detail-recipes-heading">
+          <h2>保存的菜谱</h2>
+          <p>显示最近一次生成的菜谱内容。</p>
+        </div>
+        <div class="recipe-grid" id="detail-recipe-grid"></div>
+        <div class="history-empty compact hidden" id="detail-no-recipes">
+          <h2>这条记录还没有菜谱</h2>
+          <p>可以返回识别台，用当时的食材重新生成。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>食刻 · AI 食材厨房</span>
+      <span>课程设计 MVP</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/history.js"></script>
+  </body>
+</html>

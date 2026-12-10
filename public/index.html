@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <title>识别台 · 食刻</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="食刻首页">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#183328" />
+          <path d="M18 34c0-9 7-16 16-16s16 7 16 16H18Z" fill="#f7f3ea" />
+          <path d="M28 19c2-6 7-9 14-10-1 7-6 11-14 12" fill="#e7552f" />
+          <path d="M14 40h36" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <span>食刻</span>
+      </a>
+
+      <nav class="app-nav" aria-label="主要导航">
+        <a class="active" href="/">识别台</a>
+        <a href="/history.html">历史记录</a>
+      </nav>
+
+      <div class="account">
+        <span class="account-email" id="account-email" aria-label="当前账号"></span>
+        <button class="logout-button" id="logout-button" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M10 17l5-5-5-5" />
+            <path d="M15 12H3" />
+            <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" />
+          </svg>
+          退出
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="app-intro">
+        <div>
+          <h1>看看手边有什么，<br />今晚就做什么。</h1>
+          <p>上传一张冰箱或厨房台面的照片。下一步，我们会识别可用食材，并为这一餐整理出清楚的菜谱。</p>
+        </div>
+        <div class="step-count" aria-label="流程进度">
+          <strong id="step-number">01</strong>
+          <span id="step-label">准备食材</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="食材识别工作台">
+        <div class="upload-panel">
+          <div class="panel-heading">
+            <h2>食材照片</h2>
+            <span>JPG · PNG · WebP</span>
+          </div>
+
+          <div class="drop-zone" id="drop-zone">
+            <div class="upload-empty" id="upload-empty">
+              <div class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4 16.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5" />
+                  <path d="M12 16V3" />
+                  <path d="m7 8 5-5 5 5" />
+                </svg>
+              </div>
+              <h3>把冰箱里的食材拍给我</h3>
+              <p>画面尽量明亮，食材不要互相遮挡。单张照片不超过 8 MB。</p>
+              <button class="file-button" id="choose-file" type="button">选择照片</button>
+            </div>
+            <img class="image-preview hidden" id="image-preview" alt="待识别的食材照片" />
+            <div class="image-meta hidden" id="image-meta">
+              <span id="image-name"></span>
+              <button id="change-image" type="button">重新选择</button>
+            </div>
+          </div>
+          <input class="hidden" id="file-input" type="file" accept="image/jpeg,image/png,image/webp" />
+        </div>
+
+        <aside class="ingredient-panel">
+          <div class="panel-heading">
+            <h2>接下来</h2>
+            <span id="preview-state">等待照片</span>
+          </div>
+
+          <div class="empty-ingredients" id="ingredient-empty">
+            <div class="empty-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>先选一张照片</h3>
+            <p>照片准备好后，这里会显示识别出的食材。你可以先检查，再决定是否生成菜谱。</p>
+          </div>
+
+          <div class="recognize-ready hidden" id="recognize-ready">
+            <div class="ready-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+                <path d="M8 12h8M12 8v8" />
+              </svg>
+            </div>
+            <h3>照片已经准备好了</h3>
+            <p>我们会先把照片压缩，再交给视觉模型识别食材。通常需要几秒到半分钟。</p>
+            <button class="primary-button compact" id="recognize-button" type="button">
+              <span>识别食材</span>
+            </button>
+            <p class="form-message" id="recognize-message" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="recognizing-state hidden" id="recognizing-state" aria-live="polite">
+            <div class="scanner" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <h3>正在看清这些食材</h3>
+            <p>模型正在分析照片，请稍等片刻。</p>
+          </div>
+
+          <div class="recognized-state hidden" id="recognized-state">
+            <div class="recognized-head">
+              <div>
+                <h3>识别结果</h3>
+                <p id="ingredient-count">检查名称和数量，不需要的可以直接删除。</p>
+              </div>
+              <span id="ingredient-total">0 种</span>
+            </div>
+
+            <div class="ingredient-list" id="ingredient-list"></div>
+
+            <form class="add-ingredient" id="add-ingredient-form">
+              <label class="sr-only" for="new-ingredient">补充食材</label>
+              <input id="new-ingredient" type="text" maxlength="40" placeholder="补充遗漏的食材" autocomplete="off" />
+              <button type="submit">添加</button>
+            </form>
+
+            <button class="primary-button compact save-ingredients" id="generate-recipes" type="button">
+              <span>生成菜谱</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M5 12h14M14 7l5 5-5 5" />
+              </svg>
+            </button>
+            <p class="form-message" id="generate-message" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="progress-line" aria-hidden="true">
+            <span class="active" id="progress-upload"></span>
+            <span id="progress-recognize"></span>
+            <span id="progress-recipes"></span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="recipes-section hidden" id="recipes-section" aria-live="polite">
+        <div class="recipes-heading">
+          <div>
+            <h2 id="recipes-title">今晚可以做</h2>
+            <p id="recipes-subtitle">根据你确认的食材整理出两份家常菜谱。</p>
+          </div>
+          <button class="regenerate-button hidden" id="regenerate-recipes" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 7v5h-5M4 17v-5h5" />
+              <path d="M6.1 9a7 7 0 0 1 11.5-2L20 9M4 15l2.4 2a7 7 0 0 0 11.5-2" />
+            </svg>
+            换一批
+          </button>
+        </div>
+
+        <div class="recipe-loading hidden" id="recipe-loading">
+          <div class="recipe-loading-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>正在安排这一餐</h3>
+          <p>根据你的食材计算用量和步骤，请稍等。</p>
+        </div>
+
+        <div class="recipe-error hidden" id="recipe-error" role="alert">
+          <h3>这次没有生成成功</h3>
+          <p id="recipe-error-message"></p>
+          <button class="file-button" id="retry-recipes" type="button">再试一次</button>
+        </div>
+
+        <div class="recipe-grid hidden" id="recipe-grid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>食刻 · AI 食材厨房</span>
+      <span>课程设计 MVP</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

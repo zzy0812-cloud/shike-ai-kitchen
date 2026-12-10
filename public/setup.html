@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <title>配置 AI 密钥 · 食刻</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="/" aria-label="食刻首页">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#183328" />
+          <path d="M18 34c0-9 7-16 16-16s16 7 16 16H18Z" fill="#f7f3ea" />
+          <path d="M28 19c2-6 7-9 14-10-1 7-6 11-14 12" fill="#e7552f" />
+          <path d="M14 40h36" stroke="#f7f3ea" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <span>食刻</span>
+      </a>
+    </header>
+
+    <main class="setup-main">
+      <section class="setup-card">
+        <div class="setup-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="8" cy="15" r="4" />
+            <path d="m11 12 8-8M15 5l3 3M13 7l3 3" />
+          </svg>
+        </div>
+        <h1>配置 AI 密钥</h1>
+        <p class="setup-intro">密钥只会写入本机的 <code>.env.local</code>，并仅用于服务端调用视觉模型。</p>
+
+        <form id="key-form" novalidate>
+          <div class="field">
+            <label for="api-key">OpenAI API Key</label>
+            <input
+              id="api-key"
+              name="apiKey"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="粘贴完整密钥"
+              required
+            />
+          </div>
+          <button class="primary-button" id="save-key" type="submit">
+            <span>保存密钥</span>
+          </button>
+          <p class="form-message" id="key-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="setup-success hidden" id="setup-success">
+          <strong>配置完成</strong>
+          <p>密钥已保存，可以返回识别台使用。</p>
+          <a class="setup-link" href="/">返回识别台</a>
+        </div>
+
+        <p class="setup-note">此页面仅允许在运行服务的电脑上访问，局域网中的手机无法打开。</p>
+      </section>
+    </main>
+
+    <script src="/setup.js" defer></script>
+  </body>
+</html>
